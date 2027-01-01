@@ -1,13 +1,15 @@
 import { createSlice } from '@reduxjs/toolkit';
 import { fetchClients } from './ClientsThunk';
 
+const initialState = {
+  clients: [],
+  status: 'idle',
+  clickedClient: {}
+};
+
 const clientsSlice = createSlice({
   name: 'clients',
-  initialState: {
-    clients: [],
-    status: 'idle',
-    clickedClient: {}
-  },
+  initialState,
   reducers: {
     setClickedClient(state, action) {
       state.clickedClient = action.payload;
@@ -27,6 +29,10 @@ const clientsSlice = createSlice({
           policies
         };
       }
+    },
+    /** the list belongs to one environment, so a new login starts empty */
+    reset() {
+      return initialState;
     }
   },
   extraReducers: (builder) => {
