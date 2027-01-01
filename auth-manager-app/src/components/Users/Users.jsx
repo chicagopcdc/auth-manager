@@ -88,6 +88,7 @@ function Users() {
       const loginData = getItemWithTimeout('loginData');
       if (!loginData || !loginData.authKey || !loginData.envir) {
         authExpire(dispatch, navigate);
+        return;
       }
       dispatch(loginActions.setAuth(loginData.authKey));
       dispatch(loginActions.setEnvir(loginData.envir));
