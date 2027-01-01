@@ -114,11 +114,12 @@ function Permissions() {
           authKey: loginData.authKey,
           envir: loginData.envir
         })
-      ).then((result) => {
-        if (fetchTotalPermissions.rejected.match(result)) {
-          authExpire(dispatch, navigate);
-        }
-      });
+      );
+    } else if (permissionsStatus === 'failed') {
+      // Users and Clients start this request before opening this page, so a
+      // failure is handled here whoever sent it
+      authExpire(dispatch, navigate);
+      return;
     }
 
     if (permissionSubject.subjectType === 'client') {
